@@ -45,4 +45,9 @@ const loginUserValidation = [
     body("password").isLength({ min: 6, max: 20 }).withMessage("Password must be at least 6 characters long"),
     validateResults,
 ]
-module.exports = { registerUserValidation,loginUserValidation };
+
+const createChatValidation = [
+    body("title").isString().withMessage("Title must be a string").isLength({ min: 3, max: 50 }).withMessage("Title must be between 3 and 50 characters long"),
+    validateResults,
+]
+module.exports = { registerUserValidation,loginUserValidation,createChatValidation };
